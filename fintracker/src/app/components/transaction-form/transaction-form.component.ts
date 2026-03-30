@@ -23,10 +23,11 @@ export class TransactionFormComponent {
   readonly expenseCats = EXPENSE_CATEGORIES;
   readonly incomeCats = INCOME_CATEGORIES;
 
-  readonly form = this.fb.nonNullable.group({
+  /** Amount must not default to 0 — `Validators.min(0.01)` would keep the form invalid with no visible error. */
+  readonly form = this.fb.group({
     type: this.fb.nonNullable.control<'income' | 'expense'>('expense'),
     category: this.fb.nonNullable.control('food'),
-    amount: this.fb.nonNullable.control(0, [Validators.required, Validators.min(0.01)]),
+    amount: this.fb.control<number | null>(null, [Validators.required, Validators.min(0.01)]),
     date: this.fb.nonNullable.control(this.toInputDate(new Date())),
     note: this.fb.nonNullable.control(''),
   });
@@ -41,7 +42,7 @@ export class TransactionFormComponent {
         this.form.reset({
           type: 'expense',
           category: 'food',
-          amount: 0,
+          amount: null,
           date: this.toInputDate(new Date()),
           note: '',
         });
@@ -77,26 +78,32 @@ export class TransactionFormComponent {
     this.error = null;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.error = 'Enter an amount greater than 0.';
       return;
     }
     const v = this.form.getRawValue();
+    const amt = v.amount;
+    if (amt == null || amt < 0.01) {
+      this.error = 'Enter an amount greater than 0.';
+      return;
+    }
     const date = new Date(v.date + 'T12:00:00');
     this.saving = true;
     try {
       const edit = this.editing();
       if (edit) {
         await this.finance.updateTransaction(edit.id, {
-          type: v.type,
+          type: v.type!,
           category: v.category,
-          amount: v.amount,
+          amount: amt,
           date,
           note: v.note,
         });
       } else {
         await this.finance.addTransaction({
-          type: v.type,
+          type: v.type!,
           category: v.category,
-          amount: v.amount,
+          amount: amt,
           date,
           note: v.note,
         });
