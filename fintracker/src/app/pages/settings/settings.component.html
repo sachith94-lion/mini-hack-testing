@@ -1,0 +1,47 @@
+<section class="flex flex-col gap-6 max-w-md w-full min-w-0">
+  <div>
+    <h1 class="text-2xl font-bold tracking-tight">Settings</h1>
+    <p class="text-sm text-base-content/60 mt-1">
+      Monthly income, budget, savings target, and currency affect summaries and charts.
+    </p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="flex flex-col gap-4">
+    <label class="form-control w-full">
+      <span class="label-text">Monthly budget</span>
+      <input type="number" step="0.01" min="0" class="input input-bordered" formControlName="monthlyBudget" />
+    </label>
+
+    <label class="form-control w-full">
+      <span class="label-text">Expected monthly income</span>
+      <input type="number" step="0.01" min="0" class="input input-bordered" formControlName="monthlyIncome" />
+    </label>
+
+    <label class="form-control w-full">
+      <span class="label-text">Savings target (monthly)</span>
+      <input type="number" step="0.01" min="0" class="input input-bordered" formControlName="savingsTarget" />
+    </label>
+
+    <label class="form-control w-full">
+      <span class="label-text">Currency</span>
+      <select class="select select-bordered" formControlName="currency">
+        @for (c of currencies; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </label>
+
+    @if (message) {
+      <div role="status" class="alert" [class.alert-success]="message === 'Saved.'" [class.alert-error]="message !== 'Saved.'">
+        {{ message }}
+      </div>
+    }
+
+    <button type="submit" class="btn btn-primary w-full" [disabled]="saving">
+      @if (saving) {
+        <span class="loading loading-spinner loading-sm"></span>
+      }
+      Save settings
+    </button>
+  </form>
+</section>

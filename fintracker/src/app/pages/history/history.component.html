@@ -1,0 +1,73 @@
+<section class="flex flex-col gap-4 w-full min-w-0">
+  <h1 class="text-2xl font-bold tracking-tight">History</h1>
+  <p class="text-sm text-base-content/60">Create, update, or delete your entries.</p>
+
+  <div class="overflow-x-auto rounded-lg border border-base-300 bg-base-200 -mx-0">
+    <table class="table table-sm">
+      <thead>
+        <tr class="border-base-300">
+          <th>Date</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th class="text-right">Amount</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tx of finance.transactions(); track tx.id) {
+          <tr class="border-base-300">
+            <td class="whitespace-nowrap">{{ dateOf(tx) | date: 'mediumDate' }}</td>
+            <td>
+              <span
+                class="badge badge-sm"
+                [class.badge-success]="tx.type === 'income'"
+                [class.badge-error]="tx.type === 'expense'"
+              >
+                {{ tx.type }}
+              </span>
+            </td>
+            <td>
+              <span class="inline-flex items-center gap-2">
+                <app-icon [name]="categoryIconName(tx.category)" className="w-4 h-4 opacity-80" />
+                {{ categoryLabel(tx.category) }}
+              </span>
+            </td>
+            <td
+              class="text-right font-mono"
+              [class.text-success]="tx.type === 'income'"
+              [class.text-error]="tx.type === 'expense'"
+            >
+              {{ tx.type === 'expense' ? '-' : '+' }}{{ format(tx) }}
+            </td>
+            <td class="text-right">
+              <div class="join">
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-xs join-item"
+                  (click)="edit(tx)"
+                  aria-label="Edit"
+                >
+                  <app-icon name="pencil" className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-xs join-item text-error"
+                  (click)="remove(tx)"
+                  aria-label="Delete"
+                >
+                  <app-icon name="trash" className="w-4 h-4" />
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-center text-base-content/50 py-10">
+              No transactions yet. Tap <strong>Add</strong> below.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

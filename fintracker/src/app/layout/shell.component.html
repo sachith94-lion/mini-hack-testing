@@ -1,0 +1,47 @@
+<div class="min-h-screen flex flex-col max-w-lg mx-auto w-full pb-24">
+  <header class="navbar bg-base-200/80 backdrop-blur border-b border-base-300 sticky top-0 z-20 px-2">
+    <div class="flex-1">
+      <span class="font-semibold text-lg">FinTracker</span>
+    </div>
+    <div class="flex-none gap-2">
+      <button type="button" class="btn btn-ghost btn-sm" (click)="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="flex-1 px-3 py-4 w-full min-w-0">
+    <router-outlet />
+  </main>
+
+  <nav class="btm-nav btm-nav-lg bg-base-200 border-t border-base-300 fixed bottom-0 left-0 right-0 z-30 max-w-lg mx-auto">
+    <a
+      routerLink="/app/home"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="text-primary"
+    >
+      <app-icon name="home" className="w-6 h-6" />
+      <span class="btm-nav-label text-xs">Home</span>
+    </a>
+    <a routerLink="/app/history" routerLinkActive="active" class="text-primary">
+      <app-icon name="history" className="w-6 h-6" />
+      <span class="btm-nav-label text-xs">History</span>
+    </a>
+    <button type="button" class="text-primary" (click)="ui.openAdd()">
+      <span class="btn btn-primary btn-circle btn-md shadow-lg -mt-6 border-4 border-base-100">
+        <app-icon name="plus" className="w-7 h-7" />
+      </span>
+      <span class="btm-nav-label text-xs mt-1">Add</span>
+    </button>
+    <a routerLink="/app/settings" routerLinkActive="active" class="text-primary">
+      <app-icon name="settings" className="w-6 h-6" />
+      <span class="btm-nav-label text-xs">Settings</span>
+    </a>
+  </nav>
+</div>
+
+<app-transaction-form
+  [open]="ui.formOpen()"
+  [editing]="ui.editingTransaction()"
+  (closed)="ui.closeForm()"
+  (saved)="ui.closeForm()"
+/>

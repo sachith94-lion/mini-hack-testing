@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+.btm-nav a.active,
+.btm-nav button.active {
+  @apply text-primary;
+}
