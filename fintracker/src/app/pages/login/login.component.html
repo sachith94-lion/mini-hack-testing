@@ -1,0 +1,40 @@
+<div class="min-h-screen flex flex-col items-center justify-center px-4 max-w-md mx-auto">
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/20 mb-4">
+      <app-icon name="wallet" className="w-9 h-9 text-primary" />
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight">FinTracker</h1>
+    <p class="text-base-content/70 mt-2 text-sm">
+      Track spending, stay on budget, and see where your money goes.
+    </p>
+  </div>
+
+  <div class="card w-full bg-base-200 shadow-xl border border-base-300">
+    <div class="card-body gap-4">
+      <div class="flex items-start gap-2 text-sm text-base-content/80">
+        <app-icon name="sparkles" className="w-5 h-5 shrink-0 text-secondary" />
+        <span>Sign in with Google to sync your data securely in the cloud.</span>
+      </div>
+
+      @if (error) {
+        <div role="alert" class="alert alert-error text-sm">{{ error }}</div>
+      }
+
+      <button
+        type="button"
+        class="btn btn-primary w-full gap-2"
+        [disabled]="busy"
+        (click)="signIn()"
+      >
+        @if (busy) {
+          <span class="loading loading-spinner loading-sm"></span>
+        }
+        Continue with Google
+      </button>
+    </div>
+  </div>
+
+  <p class="text-xs text-base-content/50 mt-8 text-center">
+    RSL Mini-Hack &apos;26 — FinTracker AI
+  </p>
+</div>

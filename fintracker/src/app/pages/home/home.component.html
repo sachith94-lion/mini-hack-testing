@@ -1,0 +1,104 @@
+<section class="flex flex-col gap-6 w-full min-w-0">
+  <header>
+    <h1 class="text-2xl font-bold tracking-tight">Overview</h1>
+    <p class="text-sm text-base-content/60 mt-1">
+      {{ now() | date: 'MMMM yyyy' }}
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 gap-3">
+    <div class="stats stats-vertical shadow bg-base-200 border border-base-300 sm:stats-horizontal">
+      <div class="stat py-3">
+        <div class="stat-figure text-success">
+          <app-icon name="wallet" className="w-8 h-8" />
+        </div>
+        <div class="stat-title text-xs">Income (month)</div>
+        <div class="stat-value text-lg text-success">{{ format(monthIncome()) }}</div>
+      </div>
+      <div class="stat py-3">
+        <div class="stat-figure text-error">
+          <app-icon name="trending-up" className="w-8 h-8 rotate-180" />
+        </div>
+        <div class="stat-title text-xs">Expenses (month)</div>
+        <div class="stat-value text-lg text-error">{{ format(monthExpenses()) }}</div>
+      </div>
+      <div class="stat py-3">
+        <div class="stat-figure text-primary">
+          <app-icon name="chart-pie" className="w-8 h-8" />
+        </div>
+        <div class="stat-title text-xs">Balance</div>
+        <div
+          class="stat-value text-lg"
+          [class.text-success]="balance() >= 0"
+          [class.text-error]="balance() < 0"
+        >
+          {{ format(balance()) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card bg-base-200 border border-base-300 shadow">
+    <div class="card-body gap-3">
+      <h2 class="card-title text-base">
+        <app-icon name="chart-pie" className="w-5 h-5" />
+        Budget progress
+      </h2>
+      @if (monthlyBudget() > 0) {
+        <div class="flex justify-between text-sm">
+          <span>{{ format(monthExpenses()) }} of {{ format(monthlyBudget()) }}</span>
+          <span>{{ budgetUsedPct().toFixed(0) }}%</span>
+        </div>
+        <progress
+          class="progress w-full h-3"
+          [class.progress-success]="budgetUsedPct() < 70"
+          [class.progress-warning]="budgetUsedPct() >= 70 && budgetUsedPct() < 100"
+          [class.progress-error]="budgetUsedPct() >= 100"
+          [value]="budgetUsedPct()"
+          max="100"
+        ></progress>
+      } @else {
+        <p class="text-sm text-base-content/60">
+          Set a monthly budget in <a routerLink="/app/settings" class="link link-primary">Settings</a> to
+          track usage.
+        </p>
+      }
+    </div>
+  </div>
+
+  <div class="card bg-base-200 border border-base-300 shadow">
+    <div class="card-body gap-2">
+      <h2 class="card-title text-base">
+        <app-icon name="sparkles" className="w-5 h-5 text-secondary" />
+        Smart tips
+      </h2>
+      <ul class="list-disc list-inside text-sm text-base-content/80 space-y-1">
+        @for (tip of insights(); track tip) {
+          <li>{{ tip }}</li>
+        } @empty {
+          <li>Add a few transactions to unlock personalized tips.</li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="card bg-base-200 border border-base-300 shadow">
+    <div class="card-body gap-2">
+      <h2 class="card-title text-base">
+        <app-icon name="chart-pie" className="w-5 h-5" />
+        Spending by category
+      </h2>
+      <app-category-chart [labels]="categoryLabels()" [values]="categoryValues()" />
+    </div>
+  </div>
+
+  <div class="card bg-base-200 border border-base-300 shadow">
+    <div class="card-body gap-2">
+      <h2 class="card-title text-base">
+        <app-icon name="chart-line" className="w-5 h-5" />
+        Monthly spending trend
+      </h2>
+      <app-trend-chart [labels]="trend().labels" [values]="trend().values" />
+    </div>
+  </div>
+</section>
